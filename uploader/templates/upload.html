@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSV Upload System</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+
+<div class="container mt-5">
+
+    <!-- Upload Card -->
+    <div class="card shadow p-4">
+        <h2 class="text-center mb-4">📁 CSV Upload System</h2>
+
+        {% if message %}
+        <div class="alert alert-success">{{ message }}</div>
+        {% endif %}
+
+        {% if error %}
+        <div class="alert alert-danger">{{ error }}</div>
+        {% endif %}
+
+        <form method="post" enctype="multipart/form-data" class="text-center">
+            {% csrf_token %}
+            <input class="form-control mb-3" type="file" name="file" required>
+            <button class="btn btn-primary">Upload File</button>
+        </form>
+    </div>
+
+    <!-- 🔍 Search & Filter -->
+    <div class="card shadow mt-4 p-4">
+        <h4>🔍 Search & Filter</h4>
+
+        <form method="get" class="row g-3 mt-2">
+
+            <div class="col-md-6">
+                <input 
+                    type="text" 
+                    name="search" 
+                    class="form-control"
+                    placeholder="Search by name or email"
+                    value="{{ search_query }}"
+                >
+            </div>
+
+            <div class="col-md-4">
+                <input 
+                    type="number" 
+                    name="age" 
+                    class="form-control"
+                    placeholder="Filter by age"
+                    value="{{ age_filter }}"
+                >
+            </div>
+
+            <div class="col-md-2 d-flex gap-2">
+                <button class="btn btn-success w-100">Apply</button>
+                <a href="/" class="btn btn-secondary w-100">Reset</a>
+            </div>
+
+        </form>
+    </div>
+
+    <!-- Table -->
+    <div class="card shadow mt-4 p-4">
+        <h4>📊 Uploaded Records</h4>
+
+        <p><strong>Total Records:</strong> {{ page_obj.paginator.count }}</p>
+
+        <table class="table table-striped mt-3">
+            <thead class="table-dark">
+                <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Age</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for record in records %}
+                <tr>
+                    <td>{{ record.name }}</td>
+                    <td>{{ record.email }}</td>
+                    <td>{{ record.age }}</td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="3" class="text-center">No data found</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <!-- 📄 Pagination -->
+        <nav>
+            <ul class="pagination justify-content-center">
+
+                {% if page_obj.has_previous %}
+                <li class="page-item">
+                    <a class="page-link" href="?page=1&search={{ search_query }}&age={{ age_filter }}">First</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.previous_page_number }}&search={{ search_query }}&age={{ age_filter }}">Previous</a>
+                </li>
+                {% endif %}
+
+                <li class="page-item active">
+                    <span class="page-link">
+                        Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}
+                    </span>
+                </li>
+
+                {% if page_obj.has_next %}
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.next_page_number }}&search={{ search_query }}&age={{ age_filter }}">Next</a>
+                </li>
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_obj.paginator.num_pages }}&search={{ search_query }}&age={{ age_filter }}">Last</a>
+                </li>
+                {% endif %}
+
+            </ul>
+        </nav>
+
+    </div>
+
+</div>
+
+</body>
+</html>
