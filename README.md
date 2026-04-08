@@ -61,7 +61,7 @@ http://127.0.0.1:8000/
 ---
 
 ## 🎥 Demo Video
-https://drive.google.com/file/d/1LEl5Yc5GoRzHtFuUhlHw4YT0ncy5DLBa/view?usp=drive_link
+https://drive.google.com/file/d/1LEl5Yc5GoRzHtFuUhlHw4YT0ncy5DLBa/view?usp=sharing
 ---
 
 ##  Design Decisions
